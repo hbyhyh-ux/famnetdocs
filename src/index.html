@@ -498,7 +498,8 @@
     .paper-scaler{transform:none !important;height:auto !important;}
     .stage{overflow:visible !important;display:block !important;}
     .paper{width:auto;min-height:0;border:none;border-radius:0;box-shadow:none;padding:0;}
-    .paper.contract-mode{background:#fff;page:contract;}
+    body.contract-print{page:contract;}
+    .paper.contract-mode{background:#fff;}
     .contract-page{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:14mm;break-after:page;page-break-after:always;}
     .contract-page:last-child{break-after:auto;page-break-after:auto;}
     @page{size:A4;margin:14mm;}
@@ -1535,6 +1536,7 @@ function renderContractPaper(){
 function renderPaper(){
   $('paper').classList.toggle('cert-mode', state.kind==='cert');
   const isContract=state.kind==='service'||state.kind==='purchase';
+  document.body.classList.toggle('contract-print', isContract);
   $('paper').classList.toggle('contract-mode', isContract);
   if(isContract) renderContractPaper();
   else if(state.kind==='cert') renderCertPaper();
